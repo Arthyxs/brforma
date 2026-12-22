@@ -62,3 +62,5 @@ export function boleto(value) {
   const dv = 11 - sum % 11
   return Number(code[4]) === (dv >= 10 ? 1 : dv)
 }
+
+export * from './extra.js'

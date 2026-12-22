@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrForma · Validador em lote de CNPJ alfanumérico, CPF, GTIN e mais</title>
+<meta name="description" content="Confira 14 formatos no navegador, sem enviar dados. Teste CNPJ alfanumérico, boleto, CPF, Pix, GTIN, placas e mais. Biblioteca JavaScript gratuita.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3fc;color:#142748;font:16px/1.5 'Segoe UI',sans-serif}
+main{width:min(960px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0}b{font:bold 26px Arial;letter-spacing:-1px}b:before{content:'✓';display:inline-block;background:#214de0;color:white;border-radius:9px;padding:2px 7px;margin-right:9px}
+a,button{color:#214de0;font-weight:600}a{text-underline-offset:4px}
+h1{font:800 clamp(36px,6vw,65px)/1.04 Arial;letter-spacing:-.055em;margin:28px 0 12px}
+p{margin:8px 0 24px}section{display:grid;grid-template-columns:58% 42%;background:white;border-radius:20px;box-shadow:0 10px 40px #14274812}
+article,aside{padding:clamp(18px,3vw,32px);min-width:0}aside{background:#1939a9;color:white;border-radius:0 20px 20px 0;border-left:3px dashed #eef3fc}
+label,strong{font-weight:650}select,textarea,button{font:inherit;border:1px solid #a8b7d5;border-radius:9px;padding:11px;background:white;color:inherit}
+select,textarea{width:100%;margin:8px 0 14px}textarea{resize:vertical;font:16px/1.7 Consolas,monospace;min-height:146px}
+button{cursor:pointer;color:#214de0;font-weight:600;padding:8px 14px}button:hover{background:#eef3fc}
+output{display:block;font:bold 31px Arial;letter-spacing:-1px;margin:18px 0}
+#items{max-height:185px;overflow:auto}#items div{padding:9px 0;border-top:1px solid #ffffff44;font:15px Consolas,monospace}
+.ok{color:#a3ffdd}.err{color:#ffe49a}small{display:block;margin-top:16px;font-size:14px}
+footer{padding:24px 0 48px}code{overflow-wrap:anywhere}
+@media(max-width:680px){section{display:block}aside{border:0;border-top:3px dashed #eef3fc;border-radius:0 0 20px 20px}header{padding-bottom:0}}
+</style>
+<main>
+<header><b>brforma</b><a href="https://github.com/Arthyxs/brforma">Código no GitHub ↗</a></header>
+<h1>Validação em lote</h1>
+<p>Escolha um formato e cole um valor por linha. A conferência acontece no seu navegador.</p>
+<section><article>
+<label for="kind">Formato</label><select id="kind"></select>
+<label for="values">Valores para conferir</label>
+<textarea id="values" autocomplete="off" spellcheck="false" maxlength="50000" placeholder="Um valor por linha"></textarea>
+<div class="row"><button id="sample">Usar exemplo</button><button id="clear">Limpar</button></div>
+<small id="hint"></small>
+</article><aside><strong>Resultado</strong><output id="summary" aria-live="polite"></output>
+<div id="items"></div><small id="detail"></small>
+</aside></section>
+<p><small>Use dados de teste. A validação não confirma existência, titularidade ou autenticidade de pagamentos.</small></p>
+<footer><code id="snippet"></code><a href="https://github.com/Arthyxs/brforma/issues/new">Relatar problema com exemplo fictício ↗</a></footer>
+</main><script type="module" src="./demo.js"></script></html>
