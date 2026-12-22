@@ -1,0 +1,17 @@
+{
+  "name": "@arthyxs/brforma",
+  "version": "1.0.0",
+  "description": "Validação local de CPF, CNPJ alfanumérico, CEP, chaves Pix e boletos bancários",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:Arthyxs/brforma",
+  "license": "MIT"
+}
