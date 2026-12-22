@@ -2,6 +2,10 @@
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BrForma · Validador em lote de CNPJ alfanumérico, CPF, GTIN e mais</title>
 <meta name="description" content="Confira 14 formatos no navegador, sem enviar dados. Teste CNPJ alfanumérico, boleto, CPF, Pix, GTIN, placas e mais. Biblioteca JavaScript gratuita.">
+<link rel="canonical" href="https://arthyxs.github.io/brforma/">
+<meta property="og:title" content="BrForma · Validação em lote no navegador">
+<meta property="og:description" content="Experimente 14 formatos, incluindo CNPJ alfanumérico, boleto e GTIN. Sem instalação e sem enviar os dados digitados.">
+<meta property="og:url" content="https://arthyxs.github.io/brforma/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef3fc;color:#142748;font:16px/1.5 'Segoe UI',sans-serif}
 main{width:min(960px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -27,8 +31,8 @@ footer{padding:24px 0 48px}code{overflow-wrap:anywhere}
 <label for="kind">Formato</label><select id="kind"></select>
 <label for="values">Valores para conferir</label>
 <textarea id="values" autocomplete="off" spellcheck="false" maxlength="50000" placeholder="Um valor por linha"></textarea>
-<div class="row"><button id="sample">Usar exemplo</button><button id="clear">Limpar</button></div>
-<small id="hint"></small>
+<div class="row"><button id="sample">Usar exemplo</button><button id="share">Copiar link do exemplo</button><button id="clear">Limpar</button></div>
+<small id="copied" role="status" hidden></small><small id="hint"></small>
 </article><aside><strong>Resultado</strong><output id="summary" aria-live="polite"></output>
 <div id="items"></div><small id="detail"></small>
 </aside></section>

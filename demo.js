@@ -46,7 +46,23 @@ function sample(){
 }
 el('sample').onclick = sample
 el('clear').onclick = ()=>{ box.value='';render();box.focus() }
-kind.onchange = render
+kind.onchange = () => {
+  el('copied').hidden = true
+  render()
+}
+// Share only the validator name. Never include pasted data in a URL.
+el('share').onclick = async () => {
+  const url = new URL(location.pathname, location.origin)
+  url.hash = kind.value
+  const feedback = el('copied')
+  try {
+    await navigator.clipboard.writeText(url.href)
+    feedback.textContent = 'Link do exemplo copiado sem os valores digitados.'
+  } catch {
+    feedback.textContent = 'Copie o link do exemplo: ' + url.href
+  }
+  feedback.hidden = false
+}
 box.oninput = render
 const requested = location.hash.slice(1)
 if (Object.hasOwn(formats,requested)) kind.value = requested
