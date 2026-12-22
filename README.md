@@ -9,10 +9,12 @@ Brazilian data validation for JavaScript and TypeScript. Check alphanumeric CNPJ
 
 ## Instalação
 
+[Pacote no npm](https://www.npmjs.com/package/brforma) · [Versões no GitHub](https://github.com/Arthyxs/brforma/releases)
+
 A partir da versão 1.1, o nome de importação mudou de `@arthyxs/brforma` para `brforma`.
 
 ```sh
-npm install https://github.com/Arthyxs/brforma/releases/download/v1.1.0/brforma-1.1.0.tgz
+npm install brforma
 ```
 
 ```js
