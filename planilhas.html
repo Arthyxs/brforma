@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como importar CNPJ alfanumérico e GTIN em planilhas | BrForma</title>
+<meta name="description" content="Teste dois erros comuns de importação em CSV e Excel. Preserve as letras do CNPJ alfanumérico e os zeros à esquerda do GTIN.">
+<style>
+body{margin:0;background:#eef3fc;color:#142748;font:18px/1.6 'Segoe UI',sans-serif}
+main{max-width:710px;margin:auto;padding:36px 6% 80px}a{color:#1939a9;font-weight:600;text-underline-offset:4px}
+h1,h2{letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(36px,6vw,56px)}h2{margin-top:42px}
+pre{background:#1939a9;color:white;padding:20px;border-radius:12px;overflow:auto}code{font-size:.94em}
+footer{border-top:1px solid #a8b7d5;margin-top:42px;padding-top:18px}
+</style>
+<main>
+<a href="./">← BrForma</a>
+<h1>Como preservar letras e zeros ao importar uma planilha</h1>
+<p>Antes de carregar um CSV de fornecedores ou produtos, importe as colunas de CNPJ e GTIN como <strong>texto</strong>. Faça isso na prévia de importação. Mudar o formato de uma célula depois que um zero sumiu não recupera o valor original.</p>
+<h2>CNPJ com letras</h2>
+<p>Uma rotina que apaga tudo que não é dígito transforma <code>12.ABC.345/01DE-35</code> em <code>123450135</code>. Valide o texto original antes de remover a pontuação.</p>
+<pre>12.ABC.345/01DE-35
+12.ABC.345/01DE-36</pre>
+<p>A primeira linha passa. A segunda tem o último dígito verificador alterado.</p>
+<a href="./#cnpj">Testar as duas linhas de CNPJ →</a>
+<h2>GTIN com zero inicial</h2>
+<p>Copie estas duas linhas e cole no campo de valores do validador de GTIN.</p>
+<pre>036000291452
+36000291452</pre>
+<p>A primeira linha tem 12 dígitos. A segunda perdeu o zero inicial e ficou com 11. Se esse erro aparecer, confira o arquivo de origem antes de corrigir o cadastro.</p>
+<a href="./#gtin">Abrir o validador de GTIN →</a>
+<h2>Para quem desenvolve o importador</h2>
+<p>Registre a linha com erro sem expor o identificador. Neste exemplo, a primeira linha do CSV contém o cabeçalho.</p>
+<pre>import { gtin } from 'brforma'
+
+const rows = ['036000291452', '36000291452']
+const erros = rows.flatMap((id, i) =>
+  gtin(id) ? [] : [i + 2]
+)
+// [3]</pre>
+<p><a href="https://github.com/Arthyxs/brforma#instalação">Instalar a biblioteca</a></p>
+<footer>Os testes verificam estrutura e dígitos, sem consultar cadastros. <a href="https://github.com/Arthyxs/brforma/discussions/1">Conte qual problema você encontrou</a> usando apenas exemplos fictícios.</footer>
+</main></html>

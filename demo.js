@@ -41,11 +41,13 @@ function render(){
 }
 function sample(){
   const example = formats[kind.value][1]
-  box.value = example+'\n'+(kind.value==='cnpj'?'12.ABC.345/01DE-36':example+'!')
+  box.value = example+'\n'+(kind.value==='cnpj'?'12.ABC.345/01DE-36':kind.value==='gtin'?'4006381333932':example+'!')
   render()
 }
 el('sample').onclick = sample
 el('clear').onclick = ()=>{ box.value='';render();box.focus() }
 kind.onchange = render
 box.oninput = render
+const requested = location.hash.slice(1)
+if (Object.hasOwn(formats,requested)) kind.value = requested
 sample()

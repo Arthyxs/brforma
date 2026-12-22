@@ -50,6 +50,8 @@ Passe strings para preservar zeros à esquerda. Entradas de outros tipos retorna
 
 ## Encontrar erros antes de importar uma planilha
 
+[Guia de importação com exemplos de CNPJ e GTIN](https://arthyxs.github.io/brforma/planilhas.html) · [Compartilhe seu caso de uso](https://github.com/Arthyxs/brforma/discussions/1)
+
 Leia as células como texto para preservar zeros iniciais. O exemplo retorna as linhas com erro sem imprimir os identificadores.
 
 ```js
